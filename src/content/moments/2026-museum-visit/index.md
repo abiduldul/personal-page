@@ -1,17 +1,24 @@
 ---
-title: "At the museum"
-# TODO: set the real date of this photo
-date: 2026-01-01
-approx: year
+title: "At the Artjog exhibition"
+date: 2026-07-12
 place: "Yogyakarta"
-summary: "Surrounded by traditional masks."
-tags: [culture, yogyakarta]
-album: campus
-cover: ./museum.jpg
+summary: "Murals, sculptures and copper reliefs on a day at the exhibition."
+tags: [culture, art, yogyakarta]
+album: museum
+cover: ./mural.jpg
+heroLayout: trio
+heroPattern: batik
 photos:
-  - src: ./museum.jpg
-    alt: "Abidul giving a thumbs up in front of a museum display of traditional masks"
-    caption: "At the museum — traditional masks"
+  - src: ./mural.jpg
+    alt: "A large mural of woodcut-style portraits of men standing and sitting against a dark red wall"
+    caption: "The art"
+  - src: ./faces.jpg
+    alt: "A sculpture of three sleeping faces stacked on a black surface"
+    caption: "Stacked faces on a black surface"
+  - src: ./copper-panels.jpg
+    alt: "Abidul standing in front of a row of large copper relief panels in a dark gallery"
+    caption: "Me among the copper panels"
 ---
 
-A museum visit in Yogyakarta, surrounded by traditional masks.
+A day at the museum in Yogyakarta: a wall-sized mural, a sculpture of faces stacked on a black mirror,
+and a dark gallery of copper reliefs.

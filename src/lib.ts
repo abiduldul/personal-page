@@ -35,6 +35,7 @@ export function groupByYear(moments: Moment[]): [number, Moment[]][] {
 const ALBUM_LABELS: Record<string, string> = {
   campus: 'Campus & culture',
   coast: 'The coast',
+  museum: 'Museum',
   mountains: 'Mountains',
 };
 export function albumLabel(album: string): string {
@@ -44,6 +45,7 @@ export function albumLabel(album: string): string {
 const ALBUM_TEXT: Record<string, string> = {
   campus: 'Campus days and culture around Yogyakarta.',
   coast: 'Golden hours and sunsets on the south coast.',
+  museum: 'Art, sculpture and exhibitions around Yogyakarta.',
   mountains: 'Night hikes, camps on the ridge and sunrises above the clouds.',
 };
 export function albumText(album: string): string {

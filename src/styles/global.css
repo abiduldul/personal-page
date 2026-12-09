@@ -530,3 +530,73 @@ a.rcard:hover img,.post:hover img{transform:scale(1.06)}
 :root[data-theme="light"] .work-list{box-shadow:0 1px 2px rgba(11,20,38,.04)}
 :root[data-theme="light"] .card:hover,:root[data-theme="light"] a.rcard:hover,:root[data-theme="light"] .post:hover,
 :root[data-theme="light"] .connect-card:hover,:root[data-theme="light"] .j-card:hover{box-shadow:0 16px 34px -20px rgba(37,99,235,.4)}
+
+/* Intro slide: buttons sit a little lower, away from the description */
+.slide .hero-actions{margin-top:30px}
+
+/* ---------- Moment slides with a wide photo: shown whole, like a landscape band across the slide.
+   The left side fades out (behind the text) and the top and bottom edges fade a little. ---------- */
+.slide{position:relative}
+@media(min-width:861px){
+  .slide .hero-photo.wide{position:absolute; left:0; right:0; top:calc(50% - 44px); translate:0 -50%; margin:0; box-shadow:none; background:none; border-radius:0; overflow:visible}
+  .slide .hero-photo.wide img{display:block; width:min(100%, 1500px); height:auto; margin-left:auto; aspect-ratio:auto; object-fit:contain; border-radius:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 22%,#000 56%),linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.3) 22%,#000 56%),linear-gradient(180deg,transparent 0%,#000 10%,#000 90%,transparent 100%);
+    mask-composite:intersect}
+  .slide .hero-photo.wide figcaption{left:auto; right:max(var(--gutter), calc((100vw - var(--hero-w)) / 2)); bottom:12%}
+  .slide .hero-grid.wide-grid{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+  .slide .hero-grid.wide-grid>div:first-child{position:relative; z-index:2}
+}
+/* small screens: the photo goes back above/below the text, whole, with faded edges */
+@media(max-width:860px){
+  .slide .hero-photo.wide{box-shadow:none; background:none; border-radius:0; overflow:visible; margin-inline:calc(-1 * var(--gutter))}
+  .slide .hero-photo.wide img{width:100%; height:auto; aspect-ratio:auto; object-fit:contain; border-radius:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
+    mask-composite:intersect}
+}
+
+/* ---------- Opening slide: soft glows + faint circuit traces, so it is not a flat blue ---------- */
+.slide.v-navy{background:
+  radial-gradient(620px 380px at 8% 85%, rgba(76,155,255,.20), transparent 70%),
+  radial-gradient(520px 320px at 46% 6%, rgba(92,200,255,.12), transparent 70%),
+  linear-gradient(120deg,#06122a 0%,#0b2a5c 130%)}
+.slide.v-navy::before{content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%234C9BFF' stroke-opacity='.34' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M34 40H96L116 60V110'/%3E%3Ccircle cx='30' cy='40' r='4'/%3E%3Ccircle cx='116' cy='114' r='4'/%3E%3Cpath d='M150 170V196L170 216H220'/%3E%3Ccircle cx='150' cy='166' r='4'/%3E%3Ccircle cx='224' cy='216' r='4'/%3E%3Cpath d='M190 20H214L226 32V76'/%3E%3Ccircle cx='186' cy='20' r='3'/%3E%3Ccircle cx='226' cy='80' r='3'/%3E%3Cpath d='M20 150H60L76 166V210'/%3E%3Ccircle cx='16' cy='150' r='3'/%3E%3C/svg%3E"); background-size:260px 260px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 22%,transparent 58%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 22%,transparent 58%)}
+.slide.v-navy>.wrap{position:relative; z-index:1}
+
+/* ---------- Hero trio: three photos of one moment together (same size as the opening collage) ---------- */
+.hero-collage.trio{grid-template-columns:1fr 1fr; grid-template-rows:1.25fr 1fr}
+.hero-collage.trio .tile-0{grid-column:1 / 3; grid-row:1}
+.hero-collage.trio .tile-1{grid-column:1; grid-row:2}
+.hero-collage.trio .tile-2{grid-column:2; grid-row:2}
+.hero-collage.trio .tile-2 img{object-position:42% 50%}
+.hero-collage.trio .collage-tile img{object-position:50% 50%}
+.hero-collage.trio .tile-2 img{object-position:42% 50%}
+@media(max-width:860px){ .hero-collage.trio{aspect-ratio:4/3} }
+
+/* ---------- Batik pattern (kawung motif) behind a slide, strongest at the left, fading out toward the right, top and bottom ---------- */
+.slide.pat-batik::before{content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23FFC77A' stroke-opacity='.3' stroke-width='1'><g transform='translate(30 30)'><ellipse cx='0' cy='-13' rx='6.5' ry='13'/><ellipse cx='0' cy='13' rx='6.5' ry='13'/><ellipse cx='-13' cy='0' rx='13' ry='6.5'/><ellipse cx='13' cy='0' rx='13' ry='6.5'/><circle r='1.6' fill='%23FFC77A' fill-opacity='.25' stroke='none'/></g><g transform='translate(0 0)'><ellipse cx='0' cy='-13' rx='6.5' ry='13'/><ellipse cx='0' cy='13' rx='6.5' ry='13'/><ellipse cx='-13' cy='0' rx='13' ry='6.5'/><ellipse cx='13' cy='0' rx='13' ry='6.5'/><circle r='1.6' fill='%23FFC77A' fill-opacity='.25' stroke='none'/></g><g transform='translate(60 0)'><ellipse cx='0' cy='-13' rx='6.5' ry='13'/><ellipse cx='0' cy='13' rx='6.5' ry='13'/><ellipse cx='-13' cy='0' rx='13' ry='6.5'/><ellipse cx='13' cy='0' rx='13' ry='6.5'/><circle r='1.6' fill='%23FFC77A' fill-opacity='.25' stroke='none'/></g><g transform='translate(0 60)'><ellipse cx='0' cy='-13' rx='6.5' ry='13'/><ellipse cx='0' cy='13' rx='6.5' ry='13'/><ellipse cx='-13' cy='0' rx='13' ry='6.5'/><ellipse cx='13' cy='0' rx='13' ry='6.5'/><circle r='1.6' fill='%23FFC77A' fill-opacity='.25' stroke='none'/></g><g transform='translate(60 60)'><ellipse cx='0' cy='-13' rx='6.5' ry='13'/><ellipse cx='0' cy='13' rx='6.5' ry='13'/><ellipse cx='-13' cy='0' rx='13' ry='6.5'/><ellipse cx='13' cy='0' rx='13' ry='6.5'/><circle r='1.6' fill='%23FFC77A' fill-opacity='.25' stroke='none'/></g></svg>"); background-size:68px 68px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.7) 28%,transparent 66%),linear-gradient(180deg,transparent 0%,#000 32%,#000 68%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.7) 28%,transparent 66%),linear-gradient(180deg,transparent 0%,#000 32%,#000 68%,transparent 100%);
+  mask-composite:intersect}
+.slide.pat-batik>.wrap{position:relative; z-index:1}
+
+/* Hero collage for the project slide: tall photo on the left, two on the right; the FPGA board photo shows its upper part */
+.hero-collage.collage-proj .tile-2 img{object-position:50% 36%}
+.hero-collage.collage-proj .tile-1 img{object-position:50% 50%}
+
+/* ---------- Parang pattern (diagonal flowing batik bands) behind a slide, fading out from the left corner ---------- */
+.slide.pat-parang::before{content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%2358C8FF' stroke-opacity='.42' stroke-width='1.1' stroke-linecap='round'><path d='M0 64C10 42 24 52 32 32S54 14 64 0'/><path d='M-12 56C-2 34 12 44 20 24S42 6 52 -8' stroke-opacity='.26'/><path d='M12 72C22 50 36 60 44 40S66 22 76 8' stroke-opacity='.26'/><circle cx='32' cy='32' r='2' fill='%2358C8FF' fill-opacity='.35' stroke='none'/><circle cx='0' cy='64' r='1.6' fill='%2358C8FF' fill-opacity='.3' stroke='none'/><circle cx='64' cy='0' r='1.6' fill='%2358C8FF' fill-opacity='.3' stroke='none'/></svg>"); background-size:72px 72px;
+  -webkit-mask-image:linear-gradient(105deg,#000 0%,rgba(0,0,0,.75) 30%,transparent 68%),linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(105deg,#000 0%,rgba(0,0,0,.75) 30%,transparent 68%),linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
+  mask-composite:intersect}
+.slide.pat-parang>.wrap{position:relative; z-index:1}

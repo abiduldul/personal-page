@@ -26,6 +26,19 @@ const moments = defineCollection({
       // true = also shown in the "How I got here" timeline on the home page
       milestone: z.boolean().default(false),
       cover: image().optional(),
+      // How this moment looks in the hero slider: one photo (default), or "trio" = its first three photos together
+      heroLayout: z.enum(['single', 'trio', 'collage']).default('single'),
+      // Optional overrides for this moment's hero slide only (the moment page and timeline keep their own texts)
+      heroTag: z.string().optional(),      // small label on the tab: "Moment | <heroTag>" (default: the album)
+      heroTitle: z.string().optional(),
+      heroEyebrow: z.string().optional(),  // small line above the title (default: date and place)
+      heroSummary: z.string().optional(),
+      // Photos for the trio/collage layouts, when they should differ from the moment's own photos
+      heroPhotos: z
+        .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }))
+        .default([]),
+      // Optional faint pattern behind this moment's hero slide
+      heroPattern: z.enum(['none', 'batik', 'parang']).default('none'),
       photos: z
         .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }))
         .default([]),

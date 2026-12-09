@@ -1,12 +1,11 @@
 {
   "name": "Abidul Qohar",
-  "headline": "Embedded engineer, on the road to",
-  "headlineAccent": "chip design.",
+  "headline": "Let's shake our hands",
+  "greeting": "Hello, and warm greetings from my site! Welcome to my little corner of life. This website is a gallery of my everyday life from the things I work on to the social activities I take part in.",
   "bio": "I'm Abidul Qohar, an embedded electronics engineer from Surabaya, now doing my master's in Yogyakarta. This page is my own corner of the internet — my past, my present, and my future, with the photos, projects, and work that come with them.",
   "chips": [
-    "📍 From <b>Surabaya</b> · now in <b>Yogyakarta</b>",
-    "🎓 Master's student, <b>UGM</b>",
-    "🔌 Focus: <b>microcontrollers → chips</b>"
+    "🎓 Embedded Engineer, <b>UGM</b>",
+    "🔌 Focus: <b>electronics → chips</b>"
   ],
   "heroCaption": "Me, at the museum — Yogyakarta days",
   "heroAlt": "Abidul giving a thumbs up in front of a museum display of traditional masks",
