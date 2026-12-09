@@ -299,10 +299,11 @@ git log --oneline          # list of snapshots
    git remote add origin https://github.com/<your-username>/personal-page.git
    git push -u origin main
    ```
-3. Go to [Cloudflare Pages](https://pages.cloudflare.com) → **Create a project** → connect GitHub → choose the repo.
+3. Go to the [Cloudflare dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create application** → **GitHub** → choose the repo.
+   - Project name: `personal-page` (same as in `wrangler.jsonc`)
    - Build command: `npm run build`
-   - Output folder: `dist`
-4. You get a free address like `personal-page.pages.dev`. From now on, **every `git push` updates the live site.**
+   - Deploy command: `npx wrangler deploy`
+4. You get a free `workers.dev` address. From now on, **every `git push` updates the live site.**
 5. Optional: buy a domain (about $10/year) and set it in `astro.config.mjs` → `site:`.
 
 ---

@@ -60,9 +60,10 @@ Put your photos in **that same folder**, fill in the header, write the story, an
 | Hero photo | `src/assets/hero.jpg` |
 | Colors & styles | `src/styles/global.css` |
 
-## Publish (free)
+## Publish (free, Cloudflare Workers)
 
-1. Push this repo to GitHub (it can be private).
-2. On [Cloudflare Pages](https://pages.cloudflare.com) or [Netlify](https://netlify.com): import the repo,
-   build command `npm run build`, output folder `dist`.
-3. Every `git push` updates the site. Set your domain in `astro.config.mjs` (`site:`).
+1. Commit and `git push` to GitHub.
+2. Cloudflare dashboard → **Workers & Pages** → **Create application** → **GitHub** → pick this repo.
+3. Project name `personal-page` (must match `name` in `wrangler.jsonc`), build command `npm run build`,
+   deploy command `npx wrangler deploy`, then **Save and Deploy**.
+4. Every `git push` to `main` updates the site. Put the final address in `astro.config.mjs` (`site:`).

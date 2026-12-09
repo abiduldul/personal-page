@@ -1,0 +1,10 @@
+// Cloudflare Workers: serves the built site in dist/ as static files.
+{
+  // Must be the same as the project name in the Cloudflare dashboard.
+  "name": "personal-page",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

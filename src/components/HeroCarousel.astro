@@ -85,8 +85,8 @@ const photoCount = moments.reduce((n, m) => n + m.data.photos.length, 0);
   <div class="hero-tabs">
     <div class="wrap tabs-inner">
       <div class="tab-list">
-        <button type="button" class="hero-tab active" aria-current="true" aria-label="Show slide 1: About me">
-          <span class="bar"></span><small>About me</small><span class="tab-title">{profile.headline} {profile.headlineAccent}</span>
+        <button type="button" class="hero-tab active" aria-current="true" aria-label="Show slide 1: Embedded engineer">
+          <span class="bar"></span><small>Embedded engineer</small><span class="tab-title">On the road to chip design</span>
         </button>
         {slides.map(({ m }, i) => (
           <button type="button" class="hero-tab" aria-label={`Show slide ${i + 2}: ${m.data.title}`}>
