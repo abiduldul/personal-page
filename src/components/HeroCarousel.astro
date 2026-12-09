@@ -74,7 +74,7 @@ const collage = [
             </div>
           ) : (
             <figure class:list={['hero-photo', { wide }]}>
-              <Image src={image} alt={m.data.photos[0]?.alt ?? m.data.title} widths={[640, 960, 1280, 1600]} quality={90} sizes="(max-width: 860px) 100vw, 460px" />
+              <Image src={image} alt={m.data.photos[0]?.alt ?? m.data.title} widths={wide ? [960, 1280, 1600, 2000] : [640, 960, 1280, 1600]} quality={92} sizes={wide ? '(max-width: 860px) 100vw, min(100vw, 1500px)' : '(max-width: 860px) 100vw, 460px'} />
               {m.data.photos[0]?.caption && <figcaption>{m.data.photos[0].caption}</figcaption>}
             </figure>
           )}
