@@ -489,3 +489,44 @@ a.rcard:hover img,.post:hover img{transform:scale(1.06)}
 
 /* Hero tabs start at the top, so their progress lines stay level even when a title wraps to two lines */
 .hero-tab{display:flex; flex-direction:column; justify-content:flex-start}
+
+/* ---------- Theme toggle button ---------- */
+.nav-right{display:flex; align-items:center; gap:8px}
+.theme-toggle{display:grid; place-items:center; width:40px; height:40px; min-height:40px; padding:0; border-radius:4px; border:1px solid var(--line); background:transparent; color:var(--ink2); cursor:pointer; transition:color .2s ease, background .2s ease, border-color .2s ease}
+.theme-toggle:hover{color:var(--ink); background:var(--surface2); border-color:var(--accent)}
+.theme-toggle .i-sun{display:none}
+:root[data-theme="light"] .theme-toggle .i-sun{display:block}
+:root[data-theme="light"] .theme-toggle .i-moon{display:none}
+@media(max-width:640px){ .nav-right{gap:2px} }
+
+/* ---------- Light theme (optional; dark is the default) ----------
+   Only the colour variables change. The hero, the purpose block and the footer are photo/gradient
+   areas: they keep the dark palette, like NVIDIA's own light pages keep dark banners. */
+:root{color-scheme:dark}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F5F8FD; --bg2:#EAF0F9; --surface:#FFFFFF; --surface2:#EDF3FC;
+  --ink:#0B1426; --ink2:#37445C; --muted:#5A687F; --line:#D7E0EE;
+  --accent:#1F5FD9; --accent-soft:#E2ECFF; --btn:#2563EB; --btn-hover:#1D4FD0;
+  --green:#0B7FB3; --green-soft:#DDF1FA;
+  --gold:#4455C9; --gold-soft:#E4E8FB;
+}
+:root[data-theme="light"] :is(.hero-carousel,.site-footer,.purpose){
+  --bg:#05070C; --bg2:#0A0E16; --surface:#0E131D; --surface2:#141A27;
+  --ink:#F4F7FB; --ink2:#C6CFDD; --muted:#8793A8; --line:#232B3B;
+  --accent:#4C9BFF; --accent-soft:#0C1F3A; --btn:#2563EB; --btn-hover:#3B76F0;
+  --green:#5CC8FF; --green-soft:#0A2236; --gold:#8EA2FF; --gold-soft:#141A3D;
+  color:var(--ink);   /* text inherits the body colour, so set it again for these dark areas */
+}
+:root[data-theme="light"] body{background:radial-gradient(900px 420px at 78% -80px,#D9E7FF 0%,transparent 70%),var(--bg)}
+:root[data-theme="light"] .nav{background:color-mix(in srgb,#FFFFFF 86%,transparent)}
+:root[data-theme="light"] .band{background:linear-gradient(180deg,#EAF1FC,#F5F8FD)}
+:root[data-theme="light"] .skill{border-color:#BFD3F7}
+:root[data-theme="light"] .j-rail::after{background:linear-gradient(90deg,var(--accent),#BCCBE3)}
+:root[data-theme="light"] .j-step.is-last .j-rail::after{background:linear-gradient(90deg,var(--accent),transparent)}
+:root[data-theme="light"] .hero-photo{box-shadow:0 0 0 1px var(--line), 0 30px 70px -34px rgba(37,99,235,.35)}
+:root[data-theme="light"] .rcard,:root[data-theme="light"] .j-card,:root[data-theme="light"] .card,
+:root[data-theme="light"] .post,:root[data-theme="light"] .connect-card,:root[data-theme="light"] .stat,
+:root[data-theme="light"] .work-list{box-shadow:0 1px 2px rgba(11,20,38,.04)}
+:root[data-theme="light"] .card:hover,:root[data-theme="light"] a.rcard:hover,:root[data-theme="light"] .post:hover,
+:root[data-theme="light"] .connect-card:hover,:root[data-theme="light"] .j-card:hover{box-shadow:0 16px 34px -20px rgba(37,99,235,.4)}
